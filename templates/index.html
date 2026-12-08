@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Approval Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Loan Approval Predictor</h1>
+            <p>Hiteljóváhagyás előrejelzése Machine Learning segítségével</p>
+        </header>
+
+        <form method="POST">
+
+            <h2>Személyes adatok</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Eltartottak száma</label>
+                    <input type="number" name="no_of_dependents"
+                           min="0" step="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Iskolai végzettség</label>
+                    <select name="education" required>
+                        <option value="Graduate">Diplomás</option>
+                        <option value="Not Graduate">Nem diplomás</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Önfoglalkoztató?</label>
+                    <select name="self_employed" required>
+                        <option value="Yes">Igen</option>
+                        <option value="No">Nem</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <h2>Hiteladatok</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Éves jövedelem</label>
+                    <input type="number" name="income_annum"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Igényelt hitel összege</label>
+                    <input type="number" name="loan_amount"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Hitel futamideje (év)</label>
+                    <input type="number" name="loan_term"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>CIBIL pontszám</label>
+                    <input type="number" name="cibil_score"
+                           min="0" step="any" required>
+                </div>
+
+            </div>
+
+
+            <h2>Vagyoni adatok</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Lakóingatlan értéke</label>
+                    <input type="number" name="residential_assets_value"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Kereskedelmi ingatlanok értéke</label>
+                    <input type="number" name="commercial_assets_value"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Luxuscikkek értéke</label>
+                    <input type="number" name="luxury_assets_value"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Banki vagyon értéke</label>
+                    <input type="number" name="bank_asset_value"
+                           min="0" step="any" required>
+                </div>
+
+            </div>
+
+            <button type="submit">Hitelkérelem elemzése</button>
+
+        </form>
+
+
+        {% if prediction %}
+            <div class="result">
+                <h2>Előrejelzés eredménye</h2>
+                <p>{{ prediction }}</p>
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error">
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+
+        <footer>
+            <p><i>Machine Learning projekt – Loan Approval Prediction</i></p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
